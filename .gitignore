@@ -1,4 +1,10 @@
 .venv/
 __pycache__/
+*.pyc
 data/*
 !data/.gitkeep
+outputs/
+GEMINI.md
+notebook/
+notebooks/
+*:Zone.Identifier

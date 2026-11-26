@@ -1,7 +1,7 @@
 [project]
 name = "olist-app"
 version = "0.1.0"
-description = "Interactive version of the Olist delivery and satisfaction brief"
+description = "Stack Overflow Developer Survey 2025-2026 Analytics App for French Academic Leadership"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
