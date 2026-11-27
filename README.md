@@ -46,3 +46,6 @@ The application opens at `http://localhost:8501`.
 ## Methodological Precaution
 
 Data come from a **voluntary online survey** (*Stack Overflow Developer Survey 2025 & 2026*, ODbL). Respondents self-select; all results describe survey respondents and are never generalized as representative of all developers worldwide or in France.
+
+
+test aaron
