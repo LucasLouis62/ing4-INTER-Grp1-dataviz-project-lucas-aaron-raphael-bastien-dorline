@@ -20,6 +20,7 @@ import logic
 from src.charts import ACCENT, GREY, INK, MUTED, add_source_footer, declutter, set_claim_title
 from src.views.axis_1 import render_axis_1
 from src.views.axis_2 import render_axis_2
+from src.views.axis_3 import render_axis_3
 
 # Must be the first Streamlit command in the script.
 st.set_page_config(
@@ -125,6 +126,13 @@ with st.sidebar:
 # ---------------------------------------------------------------------------
 selection = logic.filter_respondents(
     df_all,
+    geo_scope=geo_scope,
+    countries=selected_countries,
+    employment_groups=selected_employment,
+    age_groups=selected_ages,
+)
+selection_2026 = logic.filter_respondents(
+    df_2026,
     geo_scope=geo_scope,
     countries=selected_countries,
     employment_groups=selected_employment,
@@ -546,18 +554,16 @@ with tab_axis2:
 
 
 # ---------------------------------------------------------------------------
-# Placeholders for Axes 3 to 5 (implemented incrementally in Steps 4 to 6)
+# Tab 3 — Axis 3: Concrete Workflow Uses, Languages & Coding Agents (Step 4)
+# ---------------------------------------------------------------------------
+with tab_axis3:
+    render_axis_3(selection_2026, scope_label=scope_label, filters_version=v)
+
+
+# ---------------------------------------------------------------------------
+# Placeholders for Axes 4 and 5 (implemented incrementally in Steps 5 to 6)
 # ---------------------------------------------------------------------------
 AXIS_PLACEHOLDERS = [
-    (
-        tab_axis3,
-        "Axis 3 — Concrete Workflow Uses, Languages & Coding Agents (2026)",
-        "axis-3-bastien",
-        "Step 4",
-        "Which software lifecycle tasks (coding, debugging, testing, documentation, review, security, "
-        "architecture), coding agents, and languages benefit most from AI in 2026?",
-        "`AIWorkCurrentlyUse`, `AIWorkExpectMore`, `AIImpact_1..7`, `AICodeAgentHaveWorkedWith`, `LLMHaveWorkedWith`, `LanguagesUsedAI`",
-    ),
     (
         tab_axis4,
         "Axis 4 — Trust, Costly AI Mistakes & Critical Verification Habits",
