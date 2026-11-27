@@ -19,6 +19,7 @@ import streamlit as st
 import logic
 from src.charts import ACCENT, GREY, INK, MUTED, add_source_footer, declutter, set_claim_title
 from src.views.axis_1 import render_axis_1
+from src.views.axis_2 import render_axis_2
 
 # Must be the first Streamlit command in the script.
 st.set_page_config(
@@ -529,20 +530,25 @@ with tab_main:
 with tab_axis1:
     render_axis_1(selection, scope_label=scope_label, filters_version=v)
 
+# ---------------------------------------------------------------------------
+# Tab 2 — Axis 2: France vs European Peers & Global Benchmark (Step 3)
+# ---------------------------------------------------------------------------
+with tab_axis2:
+    render_axis_2(
+        df_all=df_all,
+        df_2026=df_2026,
+        geo_scope=geo_scope,
+        selected_countries=selected_countries,
+        selected_employment=selected_employment,
+        selected_ages=selected_ages,
+        filters_version=v,
+    )
+
 
 # ---------------------------------------------------------------------------
-# Placeholders for Axes 2 to 5 (implemented incrementally in Steps 3 to 6)
+# Placeholders for Axes 3 to 5 (implemented incrementally in Steps 4 to 6)
 # ---------------------------------------------------------------------------
 AXIS_PLACEHOLDERS = [
-    (
-        tab_axis2,
-        "Axis 2 — France vs European Peers & Global Benchmark",
-        "axis-2-benjamin",
-        "Step 3",
-        "How does the French market compare with major European hubs (Germany, UK, Netherlands, Spain, "
-        "Switzerland, Poland, Belgium) and North America on adoption, daily hours, and company AI policies?",
-        "`Country`, `Region`, `Employment`, `AISelect`, `AIFreq_1..4`, `AIDaily`, `AIUse`",
-    ),
     (
         tab_axis3,
         "Axis 3 — Concrete Workflow Uses, Languages & Coding Agents (2026)",
