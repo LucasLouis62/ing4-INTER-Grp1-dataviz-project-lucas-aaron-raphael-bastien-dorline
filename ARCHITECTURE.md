@@ -45,7 +45,7 @@ Official CSV files are fetched by `get_data.py` from `https://media.githubuserco
 | `employment_group` | `Employment` | `Employment` | Exact 1:1 mapping across all 6 identical options (`Employed`, `Freelance / Self-employed`, `Student`, `Not employed`, `Retired`, `Prefer not to say`). |
 | `age_group` | `Age` | `Age` | Identical brackets (`18–24` through `65+`); `Under 18` (`n = 969`) is present in 2026 only. |
 | `education_group` | `EdLevel` | `Education` | Normalizes curly vs straight apostrophes (`’` → `'`) and maps to 8 ordered levels. |
-| `role_raw` | `DevType` | `Role` | Largely stable labels; detailed role grouping handled in Axis 1. |
+| `role_raw` | `DevType` | `Role` | Harmonized in `src/logic/axis_1.py` (`ROLE_CLEAN_MAP` + `ROLE_FAMILY_MAP`): reconciles renamed labels (`Founder`, `UX/UI`, `Other`) and groups roles into 7 curriculum tracks; 2026-only roles omit 2025 baseline markers. |
 | `learned_ai` | `LearnCodeAI` | `LearnAI` | Binary indicator (`True` if starting with `"Yes"`). |
 | `ai_sentiment` | `AISent` | `AISentiment` | Mapped onto a shared 5-point ordinal scale (`Very favorable` to `Very unfavorable`). |
 | `ai_complex` | `AIComplex` | `AIComplex` | Identical options across 2025 and 2026. |
@@ -57,7 +57,7 @@ Official CSV files are fetched by `get_data.py` from `https://media.githubuserco
 | Step | Tab | Git Branch | Scope & Sponsor Question | Status |
 | --- | --- | --- | --- | --- |
 | **Step 1** | **Tab 0 — Main Dashboard** | `main` | Common foundation (`get_data.py`, `logic.py`, `src/charts.py`, `app.py`, docs), 2025 vs 2026 KPIs, adoption by status, daily usage shift, and academic executive summary. | Implemented |
-| **Step 2** | **Tab 1 — Axis 1: Profiles & Roles** | `axis-1-lucas` | AI adoption by employment status, age, degree, coding experience (`YearsCode`), and developer roles (`Role`/`DevType`). | Planned |
+| **Step 2** | **Tab 1 — Axis 1: Profiles & Roles** | `axis-1-lucas` | AI adoption & daily usage by age, coding experience (`YearsCode`), degree, employment status, and harmonized developer roles (`Role`/`DevType` + curriculum tracks) in `src/logic/axis_1.py` & `src/views/axis_1.py`. | Implemented |
 | **Step 3** | **Tab 2 — Axis 2: France vs Europe** | `axis-2-benjamin` | Territorial benchmark of France (`76.1%`, `n = 648`) vs European peers and North America (adoption, `AIDaily`, organizational policy `AIUse`). | Planned |
 | **Step 4** | **Tab 3 — Axis 3: Workflow & AI Agents** | `axis-3-bastien` | 2026 workflow tasks (`AIWorkCurrentlyUse`, `AIWorkExpectMore`), perceived usefulness (`AIImpact_1..7`), coding agents (`AICodeAgentHaveWorkedWith`), LLMs, and languages (`LanguagesUsedAI`). | Planned |
 | **Step 5** | **Tab 4 — Axis 4: Trust & Risks** | `axis-4-aaron` | Sentiment (`AISentiment`), conditional trust (`AITrust`), complex task limits (`AIComplex`), costly errors (`Disruption`), avoidance reasons (`AIAvoid`), and verification habits (`AIWorkNext`). | Planned |

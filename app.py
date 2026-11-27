@@ -18,6 +18,7 @@ import streamlit as st
 
 import logic
 from src.charts import ACCENT, GREY, INK, MUTED, add_source_footer, declutter, set_claim_title
+from src.views.axis_1 import render_axis_1
 
 # Must be the first Streamlit command in the script.
 st.set_page_config(
@@ -523,18 +524,16 @@ with tab_main:
 
 
 # ---------------------------------------------------------------------------
-# Placeholders for Axes 1 to 5 (implemented incrementally in Steps 2 to 6)
+# Tab 1 — Axis 1: Profiles, Seniority, Degrees & Developer Roles (Step 2)
+# ---------------------------------------------------------------------------
+with tab_axis1:
+    render_axis_1(selection, scope_label=scope_label, filters_version=v)
+
+
+# ---------------------------------------------------------------------------
+# Placeholders for Axes 2 to 5 (implemented incrementally in Steps 3 to 6)
 # ---------------------------------------------------------------------------
 AXIS_PLACEHOLDERS = [
-    (
-        tab_axis1,
-        "Axis 1 — AI Adoption by Profile, Age, Degree & Developer Role",
-        "axis-1-lucas",
-        "Step 2",
-        "Which profiles (employed vs students, age brackets, Bachelor/Master/PhD, coding experience, "
-        "and roles such as Full-stack, Back-end, Data, AI/ML, Embedded) drive AI adoption between 2025 and 2026?",
-        "`Employment`, `Age`, `Education`/`EdLevel`, `Role`/`DevType`, `YearsCode`, `AISelect`, `AIFreq_1..4`",
-    ),
     (
         tab_axis2,
         "Axis 2 — France vs European Peers & Global Benchmark",
