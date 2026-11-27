@@ -21,6 +21,7 @@ from src.charts import ACCENT, GREY, INK, MUTED, add_source_footer, declutter, s
 from src.views.axis_1 import render_axis_1
 from src.views.axis_2 import render_axis_2
 from src.views.axis_3 import render_axis_3
+from src.views.axis_4 import render_axis_4
 
 # Must be the first Streamlit command in the script.
 st.set_page_config(
@@ -559,20 +560,22 @@ with tab_axis2:
 with tab_axis3:
     render_axis_3(selection_2026, scope_label=scope_label, filters_version=v)
 
+# ---------------------------------------------------------------------------
+# Tab 4 — Axis 4: Trust, Costly AI Mistakes & Critical Verification (Step 5)
+# ---------------------------------------------------------------------------
+with tab_axis4:
+    render_axis_4(
+        selection_all=selection,
+        selection_2026=selection_2026,
+        scope_label=scope_label,
+        filters_version=v,
+    )
+
 
 # ---------------------------------------------------------------------------
-# Placeholders for Axes 4 and 5 (implemented incrementally in Steps 5 to 6)
+# Placeholder for Axis 5 (implemented in Step 6)
 # ---------------------------------------------------------------------------
 AXIS_PLACEHOLDERS = [
-    (
-        tab_axis4,
-        "Axis 4 — Trust, Costly AI Mistakes & Critical Verification Habits",
-        "axis-4-aaron",
-        "Step 5",
-        "Why do respondents remain cautious about AI (plausible but wrong code, complex tasks, security, "
-        "skill atrophy) and which verification habits (`AIWorkNext`) should the school mandate?",
-        "`AISentiment`/`AISent`, `AITrust`/`AIAcc`, `AIComplex`, `Disruption`, `AIWorkNext`, `AIAvoid`, `KnowledgeSourceAI`",
-    ),
     (
         tab_axis5,
         "Axis 5 — AI Learning Channels, School Gap & Curriculum Roadmap",
