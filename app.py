@@ -22,6 +22,7 @@ from src.views.axis_1 import render_axis_1
 from src.views.axis_2 import render_axis_2
 from src.views.axis_3 import render_axis_3
 from src.views.axis_4 import render_axis_4
+from src.views.axis_5 import render_axis_5
 
 # Must be the first Streamlit command in the script.
 st.set_page_config(
@@ -571,29 +572,13 @@ with tab_axis4:
         filters_version=v,
     )
 
-
 # ---------------------------------------------------------------------------
-# Placeholder for Axis 5 (implemented in Step 6)
+# Tab 5 — Axis 5: AI Learning Channels, School Gap & Curriculum Roadmap (Step 6)
 # ---------------------------------------------------------------------------
-AXIS_PLACEHOLDERS = [
-    (
-        tab_axis5,
-        "Axis 5 — AI Learning Channels, School Gap & Curriculum Roadmap",
-        "axis-5-raphael",
-        "Step 6",
-        "How are developers and students actually learning AI in 2026 (school share vs self-learning), "
-        "what organizational policies await graduates, and what curriculum priorities emerge?",
-        "`LearnAI`, `LearnAIHow`, `LearnCode`, `LearnCodeHow`, `CommunitySkills`, `AIUse`, `AITry`, `Employment`",
-    ),
-]
-
-for tab_obj, heading, branch, step_label, question, cols_desc in AXIS_PLACEHOLDERS:
-    with tab_obj:
-        st.subheader(heading)
-        st.info(
-            f"**Module scheduled for implementation ({step_label} · branch `{branch}`)**\n\n"
-            f"- **Sponsor question:** {question}\n"
-            f"- **Target columns:** {cols_desc}\n"
-            f"- **Target architecture:** pure logic in `src/logic/{branch.split('-')[0]}_{branch.split('-')[1]}.py` "
-            f"and Streamlit view in `src/views/{branch.split('-')[0]}_{branch.split('-')[1]}.py`."
-        )
+with tab_axis5:
+    render_axis_5(
+        selection_all=selection,
+        selection_2026=selection_2026,
+        scope_label=scope_label,
+        filters_version=v,
+    )
