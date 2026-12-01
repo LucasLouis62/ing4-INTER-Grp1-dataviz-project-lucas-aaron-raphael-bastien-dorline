@@ -50,7 +50,9 @@ The application opens at `http://localhost:8501`.
 | `src/charts.py` | Shared Matplotlib styling helpers (grey `#BDBDBD` / accent `#C2410C` / ink `#1A2331`, claim titles, decluttering, source footers) |
 | `src/logic/axis_1.py` .. `axis_5.py` | Pure analysis modules for Axes 1–5 (**zero Streamlit imports**) |
 | `src/views/axis_1.py` .. `axis_5.py` | Streamlit view modules for Axes 1–5 (UI controls, guardrails, and Matplotlib rendering only) |
-| `ARCHITECTURE.md` | Architecture specification, 2025 ↔ 2026 harmonization mapping, and full delivery summary |
+| `exploration/exploration_2025_2026.ipynb` | Executed exploratory notebook inspecting 2025 & 2026 schemas, harmonization edge cases, and initial plots |
+| `requirements.txt` | Pinned dependencies for one-click cloud deployment (Streamlit Community Cloud) |
+| `ARCHITECTURE.md` | Technical architecture: features, files & functions, data flow, cache & session state, and 2025 ↔ 2026 harmonization |
 | `DECISIONS.md` | Methodological choices (population, `MIN_RESPONDENTS = 50` / `MIN_GROUP_RESPONDENTS = 30` thresholds, filters, visual design) |
 | `data/` | Local raw datasets (never committed) |
 
