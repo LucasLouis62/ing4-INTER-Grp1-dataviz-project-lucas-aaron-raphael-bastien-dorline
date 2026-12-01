@@ -4,8 +4,6 @@ __pycache__/
 data/*
 !data/.gitkeep
 outputs/
-GEMINI.md
 notebook/
 notebooks/
 *:Zone.Identifier
-explanations/
