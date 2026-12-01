@@ -63,3 +63,21 @@ The application opens at `http://localhost:8501`.
 - **Voluntary online survey:** Data come from the *Stack Overflow Developer Survey 2025 & 2026* (ODbL). Respondents self-select; all results describe survey respondents and are never generalized as representative of all developers worldwide or in France.
 - **Explicit populations & small-sample guardrails:** Every KPI and chart displays the active scope, year(s), and exact respondent count (`n`). Selections below `MIN_RESPONDENTS = 50` display a warning and suppress chart rendering; individual bars/groups below `MIN_GROUP_RESPONDENTS = 30` are hatched and flagged (`⚠`).
 - **2025 ↔ 2026 harmonization:** Question wording and option changes (notably `AISelect`, `AIFreq_1..4`, `EdLevel`/`Education`, `DevType`/`Role`, `AISent`/`AISentiment`) are explicitly mapped and documented in `logic.py`, `ARCHITECTURE.md`, and inside the app.
+
+---
+
+## Application preview 
+
+### Screenshot 1 : Main dashboard 
+
+![main_dashboard](./app_preview/main_dashboard.png)
+
+### Screenshot 2 : Axis-3
+
+![axis_3](./app_preview/axis-3.png)
+
+---
+
+## Link for deployed app 
+
+https://ing4-inter-grp1-dataviz-project-lucas-aaron-raphael-bastien-do.streamlit.app/
