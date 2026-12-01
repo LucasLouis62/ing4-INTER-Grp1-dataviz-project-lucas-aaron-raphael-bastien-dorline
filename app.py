@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+import get_data
 import logic
 from src.charts import ACCENT, GREY, INK, MUTED, add_source_footer, declutter, set_claim_title
 from src.views.axis_1 import render_axis_1
@@ -31,17 +32,19 @@ st.set_page_config(
 )
 
 
-@st.cache_data(show_spinner="Loading Stack Overflow 2025 & 2026 survey datasets…")
+@st.cache_data(show_spinner="Downloading & loading Stack Overflow 2025 & 2026 survey datasets…")
 def get_survey_data() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load and cache the harmonized 2025–2026 table and enriched 2026 table."""
+    """Ensure local CSVs exist (auto-downloading on fresh clone/cloud deploy) and load cached tables."""
+    if not (logic.DATA_2026_PUBLIC.exists() and logic.DATA_2025_PUBLIC.exists()):
+        get_data.ensure_data()
     return logic.load_surveys()
 
 
 start = time.perf_counter()
 try:
     df_all, df_2026 = get_survey_data()
-except FileNotFoundError as exc:
-    st.error(str(exc))
+except Exception as exc:
+    st.error(f"Could not download or load the Stack Overflow datasets: {exc}")
     st.code("uv run python get_data.py", language="bash")
     st.stop()
 load_seconds = time.perf_counter() - start
