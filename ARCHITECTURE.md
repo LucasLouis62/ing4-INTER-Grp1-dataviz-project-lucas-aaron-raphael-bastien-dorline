@@ -115,11 +115,11 @@ flowchart TD
 
 ## 6. Delivery Summary (All 6 Steps Implemented)
 
-| Step | Tab | Scope | Status |
-| --- | --- | --- | --- |
-| **Step 1** | **Tab 0 — Main Dashboard** | Common foundation (`get_data.py`, `logic.py`, `src/charts.py`, `app.py`), 2025 vs 2026 KPIs, adoption by status, daily usage shift, harmonization docs. | Implemented |
-| **Step 2** | **Tab 1 — Axis 1: Profiles & Roles** | Adoption & daily usage by age, `YearsCode`, degree, status, and harmonized roles/tracks (`src/logic/axis_1.py`, `src/views/axis_1.py`). | Implemented |
-| **Step 3** | **Tab 2 — Axis 2: France vs Europe** | France vs European peers & North America, 2026 `AIDaily` intensity, and `AIUse` policies (`src/logic/axis_2.py`, `src/views/axis_2.py`). | Implemented |
-| **Step 4** | **Tab 3 — Axis 3: Workflow & AI Agents** | 2026 workflow tasks, `AIImpact_1..7` usefulness, coding agents, LLMs, and language AI attachment (`src/logic/axis_3.py`, `src/views/axis_3.py`). | Implemented |
-| **Step 5** | **Tab 4 — Axis 4: Trust & Risks** | `AITrust`, `AIComplex`/`AISentiment`, `Disruption`, `AIWorkNext` (Employed vs Students), `KnowledgeSourceAI`, and `AIAvoid` (`src/logic/axis_4.py`, `src/views/axis_4.py`). | Implemented |
-| **Step 6** | **Tab 5 — Axis 5: Learning & Curriculum** | `LearnCodeAI`↔`LearnAI` trend, `LearnAIHow` vs `LearnCodeHow` School gap, `CommunitySkills`, `AITry`, and 4-pillar Curriculum Roadmap (`src/logic/axis_5.py`, `src/views/axis_5.py`). | Implemented |
+| Step | Tab | Owner / Branch | Scope | Status |
+| --- | --- | --- | --- | --- |
+| **Step 1** | **Tab 0 — Main Dashboard** | `main-lucas` | Common foundation (`get_data.py`, `logic.py`, `src/charts.py`, `app.py`), 2025 vs 2026 KPIs, adoption by status, daily usage shift, harmonization docs. | Implemented |
+| **Step 2** | **Tab 1 — Axis 1: Profiles & Roles** | `axis-1-bastien` | Adoption & daily usage by age, `YearsCode`, degree, status, and harmonized roles/tracks (`src/logic/axis_1.py`, `src/views/axis_1.py`). | Implemented |
+| **Step 3** | **Tab 2 — Axis 2: France vs Europe** | `axis-2-benjamin` | France vs European peers & North America, 2026 `AIDaily` intensity, and `AIUse` policies (`src/logic/axis_2.py`, `src/views/axis_2.py`). | Implemented |
+| **Step 4** | **Tab 3 — Axis 3: Workflow & AI Agents** | `axis-3-raphael` | 2026 workflow tasks, `AIImpact_1..7` usefulness, coding agents, LLMs, and language AI attachment (`src/logic/axis_3.py`, `src/views/axis_3.py`). | Implemented |
+| **Step 5** | **Tab 4 — Axis 4: Trust & Risks** | `axis-4-aaron` | `AITrust`, `AIComplex`/`AISentiment`, `Disruption`, `AIWorkNext` (Employed vs Students), `KnowledgeSourceAI`, and `AIAvoid` (`src/logic/axis_4.py`, `src/views/axis_4.py`). | Implemented |
+| **Step 6** | **Tab 5 — Axis 5: Learning & Curriculum** | `axis-5-dorline` | `LearnCodeAI`↔`LearnAI` trend, `LearnAIHow` vs `LearnCodeHow` School gap, `CommunitySkills`, `AITry`, and 4-pillar Curriculum Roadmap (`src/logic/axis_5.py`, `src/views/axis_5.py`). | Implemented |
